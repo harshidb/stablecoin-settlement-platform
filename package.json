@@ -1,0 +1,17 @@
+{
+  "name": "stablecoin-settlement-platform",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["frontend", "backend"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "contracts:test": "hardhat test",
+    "contracts:compile": "hardhat compile",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "fund:local": "hardhat run scripts/fund-local.ts --network localhost",
+    "deploy:base-sepolia": "hardhat run scripts/deploy.ts --network baseSepolia"
+  },
+  "dependencies": { "@openzeppelin/contracts": "^5.2.0", "dotenv": "^16.4.5" },
+  "devDependencies": { "@nomicfoundation/hardhat-toolbox": "^5.0.0", "@nomicfoundation/hardhat-network-helpers": "^1.0.12", "@types/node": "^22.0.0", "chai": "^4.5.0", "concurrently": "^9.0.0", "hardhat": "^2.22.0", "ts-node": "^10.9.2", "typescript": "^5.6.0" }
+}
